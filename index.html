@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>to the most handsome bf of mine;))</title>
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family: 'Courier New', monospace;
+    background: #ffb6c1;
+    overflow:hidden;
+    text-align:center;
+}
+
+button {
+    padding: 15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#ff6f91;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 15px #c94c4c;
+    margin-top:20px;
+}
+
+.heart {
+    position:absolute;
+    font-size:20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-500px) rotate(360deg); opacity:0; }
+}
+
+.love-message {
+    display:none;
+    margin-top:20px;
+    font-size:22px;
+    color:#fff;
+}
+
+.love-pics img {
+    width:150px;
+    border-radius:12px;
+    margin:10px;
+    box-shadow:0 0 15px #c94c4c;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<h1>💌 to the most handsome bf 💌</h1>
+<button id="showBtn">Click Me!</button>
+
+<div class="love-message" id="loveMessage">
+    <p>Love, the reason I did this is because I’m broke and I cannot buy you anything. I still want to make you feel special, though. Despite being broke, I hope the effort I put into this makes you feel adored. This letter serves as both an assurance and a commitment. Promises are meant to be broken, but not by me. I promise not to leave you when things get tough. I will love you and take care of everything we share. Mahal, I can still clearly remember that I hated flowers before, I don't like material things not until u gave me one. I was so happy that moment I saw the flowers and the writings on ur pc. Thank you so much for making me feel cherished and loved.       I want to grow old with you, Bebe. You have me until the end of the line. I love you, Mahal!! 💖</p>
+</div>
+
+<div class="love-pics">
+    <img id="pic1" src="images/pic1.jpg" alt="Us">
+    <img id="pic2" src="images/pic2.jpg" alt="Us">
+</div>
+
+<script>
+// Button click shows message & pictures
+document.getElementById("showBtn").addEventListener("click", ()=>{
+    document.getElementById("loveMessage").style.display = "block";
+    document.getElementById("pic1").style.display = "inline-block";
+    document.getElementById("pic2").style.display = "inline-block";
+    document.getElementById("showBtn").style.display = "none";
+});
+
+// Simple floating hearts animation
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (10 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
